@@ -1,0 +1,295 @@
+/* Οδηγίες και εξάσκηση, με την παλέτα κάθε παιχνιδιού. */
+#guide-modal{width:min(54rem,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain}
+#guide-modal .guide-head{position:sticky;top:0;z-index:2;align-items:center}
+#guide-modal h3{margin:.15rem 0 .45rem;font-size:1.04rem;color:var(--gold,var(--honey,var(--accent,#c5a475)));font-weight:700}
+#guide-modal p{margin:0;line-height:1.52;font-size:clamp(.95rem,1.15vw,1.08rem)}
+#guide-modal .guide-mission{margin-bottom:14px;font-size:1.12rem;line-height:1.55;border-left:3px solid var(--gold,var(--honey,var(--accent,#c5a475)));padding:10px 12px;background:#ffffff06}
+.guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.guide-grid article,.guide-practice,.guide-types{border:1px solid var(--line,#c5a47550);border-radius:5px;padding:12px;background:#00000018;min-width:0}
+.guide-practice{margin:12px 0}.guide-sample-area{margin-top:8px;display:grid;gap:8px}.guide-sample{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;text-align:left;background:#ffffff08}
+.guide-number{display:grid;place-items:center;flex:none;width:30px;height:30px;border:1px solid var(--gold,var(--honey,var(--accent,#c5a475)));border-radius:50%;font-weight:700}
+.guide-result{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px;border-left:3px solid var(--gold,var(--honey,var(--accent,#c5a475)))}.guide-result[hidden],.guide-saved[hidden]{display:none!important}.guide-result p{flex:1 1 200px}.guide-saved{padding:8px;border:1px solid var(--line,#c5a47550)}
+.guide-types summary{font-weight:650;cursor:pointer;min-height:38px;display:list-item;padding:8px 0}.guide-types ul{padding-left:1.2em;margin:8px 0 0}.guide-types li{margin:0 0 9px;line-height:1.5}.guide-actions{display:flex;justify-content:flex-end;margin-top:12px}.guide-actions button{min-height:44px}.guide-foot{margin-top:12px!important;color:var(--stone,var(--paper,#e1d3bc))}
+#guide-help,#guide-open,#guide-in-modal{border-color:var(--gold,var(--honey,var(--accent,#c5a475)));min-height:44px}#guide-in-modal{font-size:.85rem;white-space:nowrap;flex-shrink:0;margin-left:auto;padding:.45rem .6rem}#guide-modal button:focus-visible,#guide-help:focus-visible,#guide-open:focus-visible,#guide-in-modal:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(max-width:620px){.guide-grid{grid-template-columns:1fr}.guide-grid article,.guide-practice,.guide-types{padding:10px}#guide-modal .guide-body{padding:12px}.guide-actions button{width:100%}#guide-in-modal{font-size:.78rem;min-height:40px;padding:.3rem .4rem}.guide-result button{width:100%}}
+
+#modal .modal-head h2{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}#modal .modal-head{gap:6px}#guide-in-modal{margin-left:0}
+
+#guide-modal[open]{display:flex;flex-direction:column;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:hidden}
+#guide-modal .guide-head{flex:0 0 auto;position:relative;top:auto}
+#guide-modal .guide-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+#guide-modal .guide-actions{flex:0 0 auto;margin:0;padding:10px 14px;border-top:1px solid var(--line,#c5a47550);background:var(--panel,var(--olive,#252c23))}
+#guide-modal .guide-actions button{min-height:44px}
+
+
+/* Διάταξη χωρίς συρρίκνωση της σκηνής από τα υπόλοιπα στοιχεία.
+   Maintain a single 16:9 coordinate plane for the picture and hotspots.
+   A short screen scrolls vertically instead of shrinking the entire game. */
+html{font-size:clamp(16px,min(1.05vw,2.2vh),26px)}
+#game:not([hidden]){
+ display:flex;flex-direction:column;gap:clamp(8px,1vw,16px);
+ width:100%;max-width:none;height:auto;min-height:100vh;min-height:100dvh;
+ margin:0;padding:clamp(9px,1.3vw,26px);
+ padding-top:max(clamp(9px,1.3vw,26px),env(safe-area-inset-top));
+ padding-right:max(clamp(9px,1.3vw,26px),env(safe-area-inset-right));
+ padding-bottom:max(clamp(9px,1.3vw,26px),env(safe-area-inset-bottom));
+ padding-left:max(clamp(9px,1.3vw,26px),env(safe-area-inset-left));
+}
+#game .topbar{flex:0 0 auto;min-width:0;gap:8px;flex-wrap:wrap}
+#game .chapterline,#game .chapter-bar{flex:0 0 auto;margin:0;min-width:0}
+#game .gamegrid{flex:1 0 auto;display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:clamp(9px,1.1vw,22px);min-height:0;min-width:0}
+#game .gamegrid .left{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-rows:auto;gap:8px;align-content:start;min-width:0;min-height:0}
+#game .stage-shell{display:block;container-type:normal;width:100%;max-width:none;min-width:0;min-height:0;height:auto;padding:0;overflow:visible}
+#game .stage{width:100%;max-width:100%;height:auto;max-height:none;min-height:0;aspect-ratio:16/9;container-type:inline-size}
+#game .stage>img{width:100%;height:100%;object-position:center}
+#game .scene-points{margin:0}
+#game .scene-points[open]>div,#game .scene-points[open] #spot-list{max-height:none;overflow:visible}
+#game .dialoguebar,#game .dialogue,#game .scene-note{max-height:none;overflow:visible;margin:0;min-height:0;overflow-wrap:anywhere}
+#game .right,#game .dossier,#game .research{max-height:none;overflow:visible;min-height:0;min-width:0}
+#game .footer,#game .gamefooter,#game .game-credit{flex:0 0 auto;margin:0}
+#game #full-game-status:not([hidden]){position:static;max-width:none;margin:0}
+#game .tools button,#reset-start,#start-direct,#reset-game,#new{min-height:44px;text-align:center;white-space:normal}
+#start-direct{font-weight:750}
+#landing .actions,#landing .landing-actions{max-width:100%}
+#landing .actions button,#landing .landing-actions button{overflow-wrap:anywhere;max-width:100%}
+#landing h1{overflow-wrap:anywhere}
+#landing #reset-status{max-width:45rem;margin-top:8px;line-height:1.45}
+#session-dialog{width:min(34rem,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);overflow:auto;margin:auto}
+#session-dialog .session-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
+#session-dialog .session-actions button{min-height:44px;white-space:normal;overflow-wrap:anywhere;text-align:center}
+@media(min-width:950px){
+ #game .gamegrid{grid-template-columns:minmax(0,1fr) clamp(250px,25vw,32rem)}
+ #game .right,#game .dossier{display:block}
+ #game .right .items,#game .dossier .items,#game .research .items{max-height:clamp(145px,36vh,32rem);overflow-y:auto;overflow-x:hidden}
+ #game .right .items,#game .dossier .items{grid-template-columns:minmax(0,1fr)}
+ #game .mobile-goal,#game .scene-jump,#game .mobile-jump{display:none}
+}
+@media(max-width:949px){
+ #game .right .items,#game .dossier .items,#game .research .items{max-height:none;overflow:visible}
+ #game .mobile-goal,#game .scene-jump,#game .mobile-jump{display:block;min-height:44px}
+ #game .tools button{min-height:44px}
+ #game .tools{justify-content:flex-start}
+}
+@media(max-width:620px){
+ #game .topbar{display:grid;grid-template-columns:minmax(0,1fr)}
+ #game .tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:5px}
+ #game .tools button{min-width:0;padding:6px 4px;font-size:.81rem;overflow-wrap:anywhere}
+ #game .right,#game .dossier{display:block}
+ #game .right .items,#game .dossier .items{grid-template-columns:minmax(0,1fr)}
+ #game .chapterline,#game .chapter-bar{flex-wrap:wrap;gap:5px}
+ #game .mobile-goal,#game .mobile-jump{margin:0}
+ #landing .actions,#landing .landing-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ #landing #start-direct{grid-column:1/-1}
+ #landing .actions button,#landing .landing-actions button{min-width:0;padding:10px 6px}
+ #session-dialog .session-actions{grid-template-columns:1fr}
+}
+@media(min-width:700px) and (max-width:949px) and (orientation:landscape) and (max-height:550px){
+ #game .gamegrid{grid-template-columns:minmax(0,1fr) minmax(230px,32%)}
+ #game .right,#game .dossier{display:block}
+ #game .mobile-goal,#game .mobile-jump,#game .scene-jump{display:none}
+}
+
+/* Fit the scene on typical desktop heights, without ever collapsing it.
+   If a short window or long text needs more room, normal vertical scrolling wins. */
+@media(min-width:950px){
+ #game .stage-shell{display:grid;grid-template-columns:minmax(0,1fr);place-items:start center}
+ #game .stage{width:min(100%,max(80%,calc((100vh - clamp(15rem,34vh,23rem)) * 1.777778)));width:min(100%,max(80%,calc((100dvh - clamp(15rem,34dvh,23rem)) * 1.777778)))}
+}
+
+/* A compact, persistent next action outside the scrolling evidence panel. */
+body:has(#game:not([hidden])){overflow-x:clip}
+#game .chapter-and-next{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:center;gap:8px;min-width:0;position:sticky;top:0;z-index:18;background:var(--ink,var(--black,#171e29))}
+#game .chapter-and-next .chapter-bar,#game .chapter-and-next .chapterline{margin:0;min-width:0}
+#game .next-action{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);align-items:center;gap:8px;padding:4px 0;min-width:0;background:var(--ink,var(--black,#171e29))}
+#game #next-progress{font-size:.82rem;line-height:1.2;color:var(--stone);white-space:normal;overflow-wrap:anywhere;max-width:9rem}
+#game #next-step{min-width:0;min-height:44px;padding:8px 10px;text-align:center;line-height:1.3;white-space:normal;overflow-wrap:anywhere}
+#game #stage,#game #research-panel{scroll-margin-top:100px}
+@media(max-width:1099px) and (orientation:portrait), (max-width:699px){
+ #game .chapter-and-next{display:contents}
+ #game .next-action{position:sticky;top:env(safe-area-inset-top,0px);z-index:18;border-bottom:1px solid var(--line);padding:5px 0}
+ #game #next-progress{max-width:5.5rem}
+ #game #stage,#game #research-panel{scroll-margin-top:72px}
+}
+@media(min-width:700px) and (orientation:landscape) and (max-height:550px){
+ #game .chapter-and-next{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5px}
+ #game #next-progress{font-size:.7rem;max-width:6.5rem}
+ #game #next-step{min-height:34px;padding:5px 6px;font-size:.76rem}
+}
+
+/* Permanent numbered exploration points, at every width/orientation.
+   Names are available in the separate list and accessible labels, not on the picture. */
+#game #hotspots .hotspot,#game #hotspots .hotspot[data-edge],#game .stage.minimal #hotspots .hotspot{
+ --marker-size:clamp(40px,3.35vw,58px);
+ position:absolute;width:var(--marker-size);height:var(--marker-size);
+ min-width:var(--marker-size);min-height:var(--marker-size);max-width:var(--marker-size);
+ padding:0;display:grid;place-items:center;gap:0;transform:translate(-50%,-50%);
+ border-radius:50%;border:1.5px solid var(--accent,var(--gold,var(--honey)));
+ background:var(--ink,var(--black));color:var(--light,var(--paper,#f5ead6));
+ box-shadow:0 2px 8px #0008;opacity:1;overflow:visible;
+}
+#game #hotspots .hotspot .spot-index,#game #hotspots .hotspot .num{
+ display:grid;place-items:center;width:100%;height:100%;min-width:0;margin:0;
+ background:none;border:0;border-radius:50%;font-weight:750;
+ font-size:clamp(1rem,1.35vw,1.35rem);line-height:1;color:inherit;
+}
+#game #hotspots .hotspot .dot,#game #hotspots .hotspot .spotlabel,#game #hotspots .hotspot .hotspot-label{display:none!important}
+#game #hotspots .hotspot.seen{border-style:dashed;background:var(--panel,var(--olive,var(--night)));opacity:.9}
+#game #hotspots .hotspot.next-target{border:2px solid var(--accent,var(--gold,var(--honey)));outline:2px solid var(--light,var(--paper,#f5ead6));outline-offset:2px;z-index:6;opacity:1}
+#game #hotspots .hotspot:focus-visible,#game #hotspots .hotspot:hover{outline:2px solid var(--light,var(--paper,#f5ead6));outline-offset:2px;z-index:7}
+#game #spot-list .next-target{border-color:var(--accent,var(--gold,var(--honey)));box-shadow:inset 0 0 0 1px var(--accent,var(--gold,var(--honey)))}
+#game .stage.minimal #hotspots .hotspot:not(.next-target){opacity:.82}
+@media(max-width:480px) and (orientation:portrait){
+ #game #hotspots .hotspot,#game #hotspots .hotspot[data-edge],#game .stage.minimal #hotspots .hotspot{--marker-size:38px}
+}
+
+/* V7: three independent zones; the stage itself is a non-scrolling 16:9 plane.
+   At narrow widths the same controls reflow beside/below it, never on top of it. */
+html:has(#game:not([hidden])),body:has(#game:not([hidden])){height:auto;min-height:100%;overflow-x:clip;overflow-y:visible}
+#game:not([hidden]){
+ --workspace-pad:clamp(7px,1vw,18px);
+ display:flex;flex-direction:column;gap:clamp(6px,.8vh,12px);height:auto;min-height:100dvh;max-height:none;overflow:visible;
+ width:100%;max-width:none;margin:0;
+ padding:var(--workspace-pad);
+ padding-top:max(var(--workspace-pad),env(safe-area-inset-top));
+ padding-right:max(var(--workspace-pad),env(safe-area-inset-right));
+ padding-left:max(var(--workspace-pad),env(safe-area-inset-left));
+ padding-bottom:max(var(--workspace-pad),env(safe-area-inset-bottom));
+}
+#game .topbar{flex:0 0 auto;min-width:0;gap:6px;flex-wrap:wrap;padding-bottom:5px}
+#game .chapter-and-next{display:block;position:static;z-index:auto;background:none;flex:none}
+#game .chapter-and-next .chapter-bar,#game .chapter-and-next .chapterline{margin:0;gap:6px;padding:0}
+#game .gamegrid{
+ display:grid;flex:1 0 auto;min-height:0;height:auto;min-width:0;
+ grid-template-columns:minmax(0,1fr);grid-template-areas:"scene" "dock" "action" "research";
+ grid-template-rows:auto auto auto auto;align-content:start;align-items:start;gap:clamp(7px,.8vw,14px);
+}
+#game .gamegrid .left{grid-area:scene;display:block;width:100%;height:auto;min-height:0;min-width:0;overflow:visible;align-self:start}
+#game .stage-shell{
+ display:grid;place-items:center;container-type:normal;min-height:0;height:auto;width:100%;max-width:none;
+ padding:0;overflow:visible;
+}
+/* Do not create a scrollable scene, even through focus/scrollIntoView.
+   Absolutely positioned art cannot change the image coordinate plane. */
+#game #stage{
+ box-sizing:border-box;position:relative;display:block;
+ width:100%;max-width:100%;height:auto;min-height:0;max-height:none;aspect-ratio:16/9;
+ overflow:hidden;overflow:clip;container-type:inline-size;overscroll-behavior:none;
+}
+#game #stage>img{
+ position:absolute;display:block;inset:0;width:100%;height:100%;max-width:none;max-height:none;
+ object-fit:fill;object-position:center;pointer-events:none;
+}
+#game #stage>img[hidden]{display:none}
+#game #stage #hotspots{position:absolute;inset:0;overflow:clip}
+#game #stage #hotspots .hotspot,#game #stage #hotspots .hotspot[data-edge],#game #stage.minimal #hotspots .hotspot{
+ --marker-size:clamp(30px,5.7cqw,56px);
+ width:var(--marker-size);height:var(--marker-size);min-width:var(--marker-size);min-height:var(--marker-size);
+ max-width:var(--marker-size);max-height:var(--marker-size);touch-action:manipulation;
+}
+#game #stage #hotspots .hotspot .spot-index,#game #stage #hotspots .hotspot .num{font-size:clamp(.85rem,2.4cqw,1.35rem)}
+#game #research-panel{
+ grid-area:research;display:block;position:static;min-width:0;min-height:0;height:auto;max-height:none;
+ overflow:visible;overscroll-behavior:auto;align-self:start;
+}
+#game #research-panel .items{max-height:none;overflow:visible}
+#game #research-panel .dialoguebar,#game #research-panel .scene-note{margin:0 0 10px;overflow:visible;max-height:none}
+#game #research-panel .dialoguebar{padding:10px 12px}
+#game #research-panel .dialoguebar p{font-size:clamp(.97rem,1.1vw,1.15rem);line-height:1.45}
+#game #research-panel .scene-note{padding:9px 10px}
+#game #control-dock{
+ grid-area:dock;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;align-self:start;
+ min-width:0;min-height:0;width:100%;height:auto;max-height:none;max-width:none;margin:0;padding:8px;gap:10px;
+ overflow:visible;border:1px solid var(--line);border-radius:6px;
+ background:var(--panel,var(--olive,var(--ink,var(--black,#171e29))));
+}
+#game #scene-points{display:block;position:static;min-width:0;overflow:visible;border:0;border-radius:0;background:none;margin:0;padding:0;z-index:auto}
+#game #points-heading,#game #locations-heading{
+ margin:0 0 6px;padding:0;font:inherit;font-weight:650;font-size:.85rem;line-height:1.25;color:var(--stone,var(--paper,#e1d3bc));
+}
+#game #spot-list{
+ position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;
+ min-width:0;width:100%;max-width:none;max-height:none;height:auto;margin:0;padding:0;overflow:visible;
+}
+#game #spot-list button{
+ position:relative;display:flex;align-items:center;justify-content:flex-start;gap:6px;
+ width:100%;min-width:0;max-width:none;min-height:44px;max-height:none;
+ padding:5px 7px;text-align:left;font-size:clamp(.84rem,1vw,1rem);line-height:1.25;white-space:normal;
+ overflow-wrap:anywhere;word-break:normal;
+}
+#game #spot-list button>span:last-child{min-width:0;overflow-wrap:anywhere;flex:1}
+#game #spot-list button .num,#game #spot-list button .number{
+ flex:0 0 auto;display:grid;place-items:center;width:1.65rem;min-width:1.65rem;height:1.65rem;
+ margin:0;padding:0;border-radius:50%;border:1px solid var(--line);font-size:.85rem;line-height:1;font-weight:700;
+}
+#game #spot-list button.seen::after{content:"✓";flex:none;font-weight:700;font-size:.8rem;margin-left:auto}
+#game #spot-list button.next-target{border-color:var(--accent,var(--gold,var(--honey)));box-shadow:inset 0 0 0 1px var(--accent,var(--gold,var(--honey)))}
+#game #control-dock .dock-actions{display:block;min-width:0}
+#game #control-dock nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7.4rem),1fr));gap:5px;margin:0;padding:0;min-width:0}
+#game #control-dock nav button{
+ min-width:0;min-height:44px;padding:6px 5px;
+ font-size:clamp(.82rem,.95vw,.98rem);line-height:1.2;text-align:center;white-space:normal;overflow-wrap:anywhere;
+}
+#game .gamegrid>.next-action{
+ grid-area:action;position:static;display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);align-items:center;gap:8px;
+ min-width:0;margin:0;padding:7px;align-self:end;
+ background:var(--panel,var(--olive,var(--ink,var(--black,#171e29))));border:1px solid var(--line);border-radius:6px;z-index:auto;
+}
+#game .gamegrid>.next-action #next-progress{max-width:7rem;font-size:.82rem;line-height:1.2;overflow-wrap:anywhere}
+#game .gamegrid>.next-action #next-step{
+ min-width:0;min-height:44px;width:100%;padding:7px 9px;
+ font-size:clamp(.9rem,1.12vw,1.15rem);font-weight:750;line-height:1.25;white-space:normal;overflow-wrap:anywhere;text-align:center;
+}
+#game #stage,#game #research-panel{scroll-margin:10px}
+#game .footer,#game .gamefooter,#game .game-credit{padding-top:5px;margin:0;gap:6px;flex:0 0 auto}
+#game .footer .author-credit,#game .gamefooter .author-credit{font-size:clamp(.68rem,.82vw,.9rem);line-height:1.35}
+#game .game-credit{font-size:clamp(.7rem,.85vw,.9rem);line-height:1.35}
+/* Tablet / medium landscape: controls left, picture and next action right.
+   Research below. No inner scrolling in either scene or controls. */
+@media(min-width:700px){
+ #game .gamegrid{grid-template-columns:clamp(168px,24vw,255px) minmax(0,1fr);grid-template-areas:"dock scene" "dock action" "research research";grid-template-rows:auto auto auto}
+ #game #spot-list{grid-template-columns:minmax(0,1fr)}
+ #game #control-dock nav{grid-template-columns:repeat(auto-fit,minmax(min(100%,6.7rem),1fr))}
+ #game .gamegrid>.next-action{align-self:start}
+}
+@media(min-width:700px) and (max-height:639px){
+ #game #stage{width:min(100%,max(260px,calc((100dvh - 100px) * 1.7777778)))}
+}
+/* Wide workspace: controls on the left, image in the middle, inquiry on the right. */
+@media(min-width:1050px){
+ #game .gamegrid{
+  grid-template-columns:clamp(184px,17vw,310px) minmax(0,1fr) clamp(232px,24vw,440px);
+  grid-template-areas:"dock scene research" "dock action research";grid-template-rows:auto auto;
+ }
+ #game .mobile-goal,#game .mobile-jump,#game .scene-jump{display:none}
+ #game #control-dock nav{grid-template-columns:repeat(auto-fit,minmax(min(100%,6.5rem),1fr))}
+ #game #spot-list button{min-height:44px}
+}
+/* Enable a viewport-sized workspace only after measuring that the complete
+   left rail and the minimum scene height really fit. Otherwise permit page
+   scrolling, not scrolling INSIDE the image. */
+html:has(#game[data-workspace="fit"]:not([hidden])),body:has(#game[data-workspace="fit"]:not([hidden])){height:100dvh;min-height:0;overflow:hidden}
+#game[data-workspace="fit"]:not([hidden]){height:100dvh;min-height:0;max-height:100dvh;overflow:clip}
+#game[data-workspace="fit"] .gamegrid{
+ flex:1 1 0;min-height:0;height:0;grid-template-rows:minmax(0,1fr) auto;align-items:stretch;align-content:stretch;
+}
+#game[data-workspace="fit"] .gamegrid .left{height:100%;min-height:0;align-self:stretch;overflow:clip}
+#game[data-workspace="fit"] .stage-shell{
+ display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);
+ place-items:center;container-type:size;height:100%;min-height:0;overflow:clip;
+}
+#game[data-workspace="fit"] #stage{
+ width:min(100cqw,177.7777778cqh);height:min(56.25cqw,100cqh);
+ max-width:100%;max-height:100%;aspect-ratio:16/9;overflow:clip;
+}
+#game[data-workspace="fit"] #research-panel{
+ height:100%;max-height:100%;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
+ scrollbar-gutter:stable;align-self:stretch;padding:clamp(9px,.9vw,16px);
+}
+#game[data-workspace="fit"] .gamegrid>.next-action{align-self:stretch}
+@media(max-width:480px){
+ #game #spot-list{gap:4px}
+ #game #spot-list button{font-size:.83rem;padding:5px;gap:4px}
+ #game #spot-list button .num,#game #spot-list button .number{width:1.45rem;min-width:1.45rem;height:1.45rem}
+ #game #control-dock nav button{font-size:.8rem}
+ #game .gamegrid>.next-action #next-progress{max-width:5rem;font-size:.76rem}
+}

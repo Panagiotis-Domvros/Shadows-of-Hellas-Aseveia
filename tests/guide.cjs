@@ -1,0 +1,26 @@
+const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
+const html=fs.readFileSync(process.argv[2]||'index.html','utf8'),src=html.match(/<script>([\s\S]*?)<\/script>/)[1];
+const els=new Map(),storage=new Map();let dynamic=new Map();
+class Element{constructor(id=''){this.id=id;this.hidden=false;this.open=false;this.disabled=false;this.isConnected=true;this.style={setProperty(k,v){this[k]=v}};this.classList={add(){},remove(){},toggle(){}};this.attrs={};this.handlers={};this.children=[];this._html='';this.textContent='';}
+ set innerHTML(t){this._html=t;this.children=[];if(this.id==='modal-body'){dynamic.clear();for(const m of t.matchAll(/\bid="([^"]+)"/g))dynamic.set(m[1],new Element(m[1]))}}get innerHTML(){return this._html}
+ setAttribute(k,v){this.attrs[k]=v}removeAttribute(k){delete this.attrs[k]}addEventListener(k,f){this.handlers[k]=f}appendChild(e){this.children.push(e)}focus(){}scrollIntoView(){}scrollTo(){}showModal(){this.open=true}close(){this.open=false;this.handlers.close?.()}click(){if(!this.disabled){assert.equal(typeof this.onclick,'function','missing click '+this.id);this.onclick()}}
+}
+for(const x of html.split('<script>')[0].matchAll(/\bid="([^"]+)"/g)){assert(!els.has(x[1]),'Duplicate id '+x[1]);els.set(x[1],new Element(x[1]))}
+const document={documentElement:new Element('root'),getElementById:id=>dynamic.get(id)||els.get(id)||null,createElement:()=>new Element(),activeElement:new Element('active'),addEventListener(){}};
+const ctx=vm.createContext({document,window:{scrollTo(){}},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},console,setTimeout:()=>1,clearTimeout(){}});vm.runInContext(src,ctx,{filename:'index.html'});
+const run=s=>vm.runInContext(s,ctx),el=id=>document.getElementById(id),click=id=>el(id).click();const name=run('guideConfig.name');
+const before=run('JSON.stringify(state)');click('guide-open');assert(el('guide-modal').open);assert(el('guide-mission').textContent.length>40);assert(el('guide-progress').textContent.includes('έρευνα'));assert(el('guide-puzzles').innerHTML.includes('<li>'));
+click('guide-sample');assert(!el('guide-sample-result').hidden);click('guide-sample-save');assert(!el('guide-sample-saved').hidden);assert(el('guide-sample-save').disabled);assert.equal(run('JSON.stringify(state)'),before);assert.equal(storage.size,0);click('guide-primary');assert(!el('guide-modal').open);
+// Start at a fresh active game without the historical prologue (tested in full routes).
+if(name==='ΟΡΘΙΑ')run('start(initial())');else if(name==='ΚΑΤΑΔΕΣΜΟΣ')run('start()');else run('resetGame()');
+const active=run('JSON.stringify(state)'),saved=JSON.stringify([...storage]);click('guide-help');assert(el('guide-modal').open);click('guide-sample');click('guide-sample-save');click('guide-primary');assert.equal(run('JSON.stringify(state)'),active);assert.equal(JSON.stringify([...storage]),saved);
+// A guide opened while a gameplay dialog is active must preserve that dialog.
+click('journal');const title=el('modal-title').textContent,body=el('modal-body').innerHTML;assert(el('modal').open);click('guide-in-modal');assert(el('guide-modal').open&&el('modal').open);assert(el('guide-types').open);click('guide-close');assert(!el('guide-modal').open&&el('modal').open);assert.equal(el('modal-title').textContent,title);assert.equal(el('modal-body').innerHTML,body);if(el('close'))click('close');else click('modal-close');
+// Multi-step, contextual hints and reset after hiding, without changing narrative progress.
+const counter=run('typeof state.hints === "number" ? state.hints : null');click('hint');assert(!el('hint-box').hidden);assert.match(el('hint-box').textContent,/^Υπόδειξη 1 από [23]/);const count=Number(el('hint-box').textContent.match(/από (\d+)/)[1]);for(let i=2;i<=count;i++){click('hint');assert(el('hint-box').textContent.includes('Υπόδειξη '+i+' από '+count))}click('hint');assert(el('hint-box').hidden);assert.equal(el('hint').attrs['aria-expanded'],'false');click('hint');assert(el('hint-box').textContent.includes('Υπόδειξη 1 από'));if(counter!==null)assert(run('state.hints')>counter);
+// Validate the explicitly identified old answer-revealing passages are absent from guidance.
+if(name==='ΟΡΘΙΑ'){const h=run('JSON.stringify(safeGuidance)');for(const solution of ['Πίσω από το αγρο…','3 ειδώλια με 1','Διάλεξε κοινή μήτρα','Σύνδεσε το σκαρίφημα'])assert(!h.includes(solution));assert.equal(Object.keys(JSON.parse(h)).length,5)}
+if(name==='ΚΑΤΑΔΕΣΜΟΣ'){const h=run('JSON.stringify(safeGuidance)');assert(!h.includes('Η παράδοση των αγγείων έγινε πριν'));assert(!h.includes('Λυσία και τη σημείωση'))}
+if(name==='ΑΣΕΒΕΙΑ'||name==='ΜΙΑΣΜΑ')for(const type of ['classify','match','order','compare']){const hints=run('puzzleHints('+JSON.stringify(type)+')');assert(hints.length>=2);assert(hints.every(x=>typeof x==='string'&&x.length>15))}
+assert(!/__GUIDE_(CSS|SCRIPT)__/.test(html));assert((html.match(/Παναγιώτης Δόμβρος, Εκπαιδευτικός – Θεατρολόγος, Επιμορφωτής ΤΠΕ, Διευθυντής 1ου Γυμνασίου Πυλαίας/g)||[]).length===2);
+console.log('PASS '+name+': landing guide, practice without progress mutation, in-game and nested-modal help, progressive hints, reset/hide, source markup, exact credit.');

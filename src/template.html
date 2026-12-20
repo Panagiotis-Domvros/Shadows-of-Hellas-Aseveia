@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="__INK__">
+<title>ΣΚΙΕΣ ΤΗΣ ΕΛΛΑΔΑΣ — Shadows of Hellas | __NAME__ — __SUBTITLE__</title>
+<style>
+__THEME__
+__CSS__
+</style>
+<style>
+__GUIDE_CSS__
+</style>
+</head>
+<body>
+<section id="landing" aria-labelledby="landing-title">
+  <img class="landing-image" id="landing-image" alt="" aria-hidden="true">
+  <div class="landing-shade"></div>
+  <div class="landing-content">
+    <p class="series-title">ΣΚΙΕΣ ΤΗΣ ΕΛΛΑΔΑΣ — Shadows of Hellas</p>
+    <p class="setting">__SETTING__</p>
+    <h1 id="landing-title">__NAME__</h1>
+    <h2>__SUBTITLE__</h2>
+    <div class="gold-rule"></div>
+    <p class="tagline">__TAGLINE__</p>
+    <div class="actions">
+      <button id="start-direct" class="primary">Έναρξη παιχνιδιού</button><button id="new" class="quiet">Έναρξη με πρόλογο</button><button id="reset-start" class="quiet">Αρχικοποίηση</button>
+      <button id="guide-open" class="quiet">Πώς παίζεται</button><button id="resume" hidden>Συνέχεια</button>
+      <button id="history">Ιστορικός πρόλογος</button>
+      <button id="full-start" class="quiet" aria-pressed="false" hidden>Πλήρης οθόνη</button>
+    </div>
+    <p id="reset-status" role="status" hidden></p><p id="full-start-status" class="notice" role="status" hidden></p>
+    <p class="edition">Πέντε κεφάλαια · Ιστορικό μυστήριο</p>
+  </div>
+  <footer class="credit landing-credit">Παναγιώτης Δόμβρος, Εκπαιδευτικός – Θεατρολόγος, Επιμορφωτής ΤΠΕ, Διευθυντής 1ου Γυμνασίου Πυλαίας</footer>
+</section>
+<main id="game" hidden>
+  <header class="topbar">
+    <div class="brand"><div class="series-title small-series">ΣΚΙΕΣ ΤΗΣ ΕΛΛΑΔΑΣ — Shadows of Hellas</div><div class="brand-title"><h1>__NAME__</h1><span>__SUBTITLE__</span></div></div>
+    <nav class="tools" aria-label="Χειρισμοί">
+      
+      <button id="guide-help" class="quiet">Βοήθεια</button><button id="journal">Ημερολόγιο</button>
+      <button id="glossary">Λεξιλόγιο</button>
+      <button id="menu">Μενού</button><button id="reset-game" class="quiet">Αρχικοποίηση</button>
+      <button id="full-screen" class="quiet" aria-pressed="false" hidden>Πλήρης οθόνη</button>
+    </nav>
+  </header>
+  <p id="full-game-status" class="notice" role="status" hidden></p>
+  <div class="chapter-and-next"><div class="chapter-bar">
+    <div><p id="chapter-label" class="setting">ΚΕΦΑΛΑΙΟ Ι ΑΠΟ V</p><h2 id="chapter-title" tabindex="-1">__CHAPTER__</h2></div>
+    <div class="chapter-side"><span id="chapter-progress" class="chapter-progress" aria-live="polite"></span><span id="time" class="time"></span></div>
+  </div></div>
+  <button id="research-jump" class="mobile-jump quiet">Η έρευνα</button>
+  <div class="gamegrid">
+    <section class="left" aria-label="Σκηνή εξερεύνησης">
+      <div class="stage-shell">
+      <div class="stage" id="stage" tabindex="-1">
+        <img id="scene-photo" alt="">
+        <div class="stage-shadow"></div>
+        <div id="scene-name" class="scene-name"></div>
+        <div id="hotspots" class="hotspots"></div>
+      </div>
+      </div>
+      
+      
+    </section>
+    <section id="control-dock" class="control-dock" aria-label="Χειρισμοί εξερεύνησης">
+      <section class="scene-points" id="scene-points" aria-labelledby="points-heading">
+        <h3 id="points-heading">Σημεία εξερεύνησης</h3>
+        <div id="spot-list"></div>
+      </section>
+      <div class="dock-actions">
+        <h3 id="locations-heading">Μετακίνηση</h3>
+        <nav id="locations" class="locations" aria-label="Τοποθεσίες"></nav>
+        
+      </div>
+    </section>
+    <div class="next-action" role="group" aria-label="Συνέχεια της έρευνας"><span id="next-progress" role="status" aria-live="polite"></span><button id="next-step" class="primary" type="button">Συνέχεια έρευνας</button></div>
+    <aside class="research" id="research-panel" tabindex="-1">
+      <p class="scene-note" id="scene-note"></p>
+      <div class="research-head"><h2>Η έρευνα</h2><span id="progress-count" aria-live="polite"></span></div>
+      <div class="progress"><div id="progress-fill"></div></div>
+      <p id="goal"></p>
+      <div class="case-rule"></div>
+      <div id="items" class="items"></div>
+      <div class="research-actions">
+        <button id="board" class="primary" disabled>__PUZZLE__</button>
+        <button id="hint" class="quiet" aria-expanded="false">Υπόδειξη</button>
+      </div>
+      <p id="hint-box" class="notice" role="status" hidden></p>
+      <p id="save-status" class="save-status" aria-live="polite"></p>
+      <button id="scene-jump" class="mobile-jump quiet">Επιστροφή στη σκηνή</button>
+    </aside>
+  </div>
+  <footer class="credit game-credit">Παναγιώτης Δόμβρος, Εκπαιδευτικός – Θεατρολόγος, Επιμορφωτής ΤΠΕ, Διευθυντής 1ου Γυμνασίου Πυλαίας</footer>
+</main>
+<dialog id="modal" aria-labelledby="modal-title">
+  <div class="modal-head"><h2 id="modal-title" tabindex="-1"></h2><button id="guide-in-modal" class="quiet">Βοήθεια</button><button id="modal-close" class="close" aria-label="Κλείσιμο">×</button></div>
+  <div class="modal-body" id="modal-body"></div>
+</dialog>
+<noscript>Για να παίξεις, άνοιξε το αρχείο σε φυλλομετρητή που επιτρέπει την εκτέλεση JavaScript.</noscript>
+<dialog id="session-dialog" aria-labelledby="session-title"><div class="modal-head"><h2 id="session-title" tabindex="-1"></h2></div><div class="modal-body"><p id="session-message"></p><div class="session-actions"><button id="session-cancel" class="quiet" autofocus>Ακύρωση</button><button id="session-confirm" class="primary">Επιβεβαίωση</button></div></div></dialog>
+<dialog id="guide-modal" aria-labelledby="guide-title"><div class="modal-head guide-head"><h2 id="guide-title" tabindex="-1">Πώς παίζεται</h2><button id="guide-close" class="close" aria-label="Κλείσιμο οδηγιών">×</button></div><div class="modal-body guide-body"><p id="guide-mission" class="guide-mission"></p><div class="guide-grid"><article><h3>1. Εξερεύνησε</h3><p>Πάτησε στα σημεία πάνω στην εικόνα ή στα αντίστοιχα αριθμημένα κουμπιά της λίστας «Σημεία εξερεύνησης». Μίλησε στα πρόσωπα και διάβασε προσεκτικά όσα λένε.</p></article><article><h3>2. Βρες τον επόμενο στόχο</h3><p id="guide-progress"></p></article><article><h3>3. Κράτησε τα στοιχεία σου</h3><p id="guide-notes"></p></article><article><h3>4. Λύσε τον γρίφο</h3><p>Διάβασε τι ζητά. Δοκίμασε, έλεγξε και άλλαξε τις επιλογές σου αν χρειάζεται. Δεν χάνεις το παιχνίδι από μία λάθος απάντηση.</p></article></div><section class="guide-practice"><h3>Δοκίμασε εδώ τον χειρισμό</h3><p>Αυτό είναι ένα παράδειγμα και δεν αποτελεί στοιχείο της ιστορίας.</p><div class="guide-sample-area"><button id="guide-sample" class="guide-sample" aria-pressed="false"><span class="guide-number">1</span> Εξέτασε το δοκιμαστικό αντικείμενο</button><div id="guide-sample-result" class="guide-result" aria-live="polite" hidden><p>Βρήκες ένα δοκιμαστικό αγγείο. Έχει δύο λαβές.</p><button id="guide-sample-save" class="quiet">Κατάγραψε το παράδειγμα</button></div><p id="guide-sample-saved" class="guide-saved" role="status" hidden>✓ Έτσι καταγράφεται ένα στοιχείο! Η δοκιμή δεν αλλάζει το ημερολόγιο ή την πρόοδό σου.</p></div></section><details class="guide-types" id="guide-types"><summary>Πώς λύνονται οι διαφορετικοί γρίφοι;</summary><ul id="guide-puzzles"></ul></details><p class="guide-foot">Αν κολλήσεις, πάτησε «Υπόδειξη» στην ενότητα «Η έρευνα». Θα δεις βοήθεια σταδιακά, όχι τη λύση. Το «Βοήθεια» ανοίγει ξανά αυτές τις οδηγίες. Παίζεις με αφή ή ποντίκι. Στον υπολογιστή, Tab για μετακίνηση, Enter για επιλογή, Esc για κλείσιμο παραθύρου.</p></div><div class="guide-actions"><button id="guide-primary" class="primary">Επιστροφή</button></div></dialog>
+<script>
+__DATA__
+__CHAPTERS__
+__ASSETS__
+__ENGINE__
+</script>
+</body>
+</html>
